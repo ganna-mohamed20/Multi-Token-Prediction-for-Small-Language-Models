@@ -1,0 +1,40 @@
+# Multi-Token Prediction (MTP) fine-tuning of distilgpt2 with k = 2 heads.
+#   head 1 predicts token t+1 (normal next-token head, used for evaluation)
+#   head 2 predicts token t+2
+#   loss = 0.5 * CE_1 + 0.5 * CE_2
+# Everything else is identical to configs/base.yaml (matched comparison).
+
+run_name: mtp
+model_type: mtp
+model_name: distilbert/distilgpt2
+tokenizer_name: gpt2
+
+# ---- data ----
+dataset_name: Salesforce/wikitext
+dataset_config: wikitext-2-raw-v1
+block_size: 128
+
+# ---- optimisation ----
+batch_size: 8
+grad_accum_steps: 4
+learning_rate: 5.0e-5
+weight_decay: 0.01
+adam_betas: [0.9, 0.999]
+adam_eps: 1.0e-8
+warmup_ratio: 0.05
+lr_scheduler: linear
+max_grad_norm: 1.0
+num_epochs: 2
+seed: 42
+fp16: true
+
+# ---- MTP ----
+num_heads: 2
+loss_weights: [0.5, 0.5]    # weight of CE_1 and CE_2
+
+# ---- evaluation / logging ----
+eval_batch_size: 16
+log_every: 20
+eval_zero_shot: false       # zero-shot of the backbone is already in results/base
+save_model: false
+output_dir: results/mtp

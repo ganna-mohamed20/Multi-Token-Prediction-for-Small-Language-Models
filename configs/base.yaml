@@ -1,0 +1,38 @@
+# Baseline: plain next-token prediction (NTP) fine-tuning of distilgpt2.
+# Every value except `model_type` and `output_dir` must match configs/mtp.yaml
+# so that the base vs MTP comparison is fair ("matched").
+
+run_name: base
+model_type: base            # "base" = 1 head (NTP), "mtp" = 2 heads
+model_name: distilbert/distilgpt2
+tokenizer_name: gpt2
+
+# ---- data ----
+dataset_name: Salesforce/wikitext
+dataset_config: wikitext-2-raw-v1
+block_size: 128             # sequence length T
+
+# ---- optimisation ----
+batch_size: 8               # micro-batch per forward pass
+grad_accum_steps: 4         # effective batch = 8 * 4 = 32 sequences
+learning_rate: 5.0e-5
+weight_decay: 0.01
+adam_betas: [0.9, 0.999]
+adam_eps: 1.0e-8
+warmup_ratio: 0.05          # 5% of optimizer steps are linear warm-up
+lr_scheduler: linear        # linear decay to 0 after warm-up
+max_grad_norm: 1.0
+num_epochs: 2
+seed: 42
+fp16: true                  # mixed precision (T4 has no bf16)
+
+# ---- MTP (ignored for base) ----
+num_heads: 1
+loss_weights: [1.0]
+
+# ---- evaluation / logging ----
+eval_batch_size: 16
+log_every: 20               # optimizer steps between log lines
+eval_zero_shot: true        # evaluate the pretrained model before fine-tuning
+save_model: false           # set true to save weights (~330 MB)
+output_dir: results/base
