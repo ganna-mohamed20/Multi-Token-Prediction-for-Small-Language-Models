@@ -1,0 +1,20 @@
+{
+  "train": {
+    "num_blocks": 18686,
+    "block_size": 128,
+    "num_tokens": 2391808,
+    "sha256_16": "4ecdb2b0be7a67f9"
+  },
+  "validation": {
+    "num_blocks": 1931,
+    "block_size": 128,
+    "num_tokens": 247168,
+    "sha256_16": "aa959510eb6e50ba"
+  },
+  "test": {
+    "num_blocks": 2213,
+    "block_size": 128,
+    "num_tokens": 283264,
+    "sha256_16": "de96f07955f7299d"
+  }
+}
