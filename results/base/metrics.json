@@ -35,7 +35,7 @@
     "perplexity": 88.31568560321973,
     "top1_acc": 0.2617182562174549,
     "num_tokens": 245237,
-    "eval_time_s": 7.437602281570435
+    "eval_time_s": 7.388559341430664
   },
   "val_per_epoch": [
     {
@@ -43,7 +43,7 @@
       "perplexity": 38.990891212122904,
       "top1_acc": 0.35793130726603245,
       "num_tokens": 245237,
-      "eval_time_s": 7.476948022842407,
+      "eval_time_s": 7.464185476303101,
       "epoch": 1
     },
     {
@@ -51,11 +51,11 @@
       "perplexity": 38.3782696421618,
       "top1_acc": 0.36018219110493116,
       "num_tokens": 245237,
-      "eval_time_s": 7.4946043491363525,
+      "eval_time_s": 7.434203147888184,
       "epoch": 2
     }
   ],
-  "train_time_s": 385.3132643699646,
+  "train_time_s": 381.7081422805786,
   "optimizer_steps": 1168,
   "peak_gpu_mem_allocated_MB": 2536.79248046875,
   "peak_gpu_mem_reserved_MB": 4164.0,
@@ -64,7 +64,7 @@
     "perplexity": 38.3782696421618,
     "top1_acc": 0.36018219110493116,
     "num_tokens": 245237,
-    "eval_time_s": 7.4946043491363525,
+    "eval_time_s": 7.434203147888184,
     "epoch": 2
   },
   "final_test": {
@@ -72,6 +72,6 @@
     "perplexity": 38.02203905337102,
     "top1_acc": 0.3622296309210784,
     "num_tokens": 281051,
-    "eval_time_s": 8.589109182357788
+    "eval_time_s": 8.53857421875
   }
 }

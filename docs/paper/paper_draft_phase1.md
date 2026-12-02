@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Multi-token prediction (MTP) trains a language model to predict several future tokens from each position using additional output heads on a shared trunk. For large models it has been reported to improve results and allow faster decoding, but the gains were smaller or negative for the smallest models tested. We fine-tune DistilGPT2 (82M parameters) on WikiText-2 under a matched setup and compare a standard next-token prediction (NTP) baseline with a two-head MTP model trained with an equally weighted loss. Evaluated on next-token prediction with head 1 only, the MTP model reaches a test perplexity of 42.3 versus 38.0 for the baseline (top-1 accuracy 35.0% vs. 36.2%), while adding 1.4% parameters, 38% training time and 13% peak GPU memory. The second head reaches 16.1% top-1 accuracy on the t+2 target. With the fixed 0.5/0.5 loss, the next-token head gets half the weight it has in the baseline. For Phase 2 we propose to learn the head weights with uncertainty weighting instead, and we describe the evaluation and ablations we will use.
+Multi-token prediction (MTP) trains a language model to predict several future tokens from each position using additional output heads on a shared trunk. For large models it has been reported to improve results and allow faster decoding, but the gains were smaller or negative for the smallest models tested. We fine-tune DistilGPT2 (82M parameters) on WikiText-2 under a matched setup and compare a standard next-token prediction (NTP) baseline with a two-head MTP model trained with an equally weighted loss. Evaluated on next-token prediction with head 1 only, the MTP model reaches a test perplexity of 42.3 versus 38.0 for the baseline (top-1 accuracy 35.0% vs. 36.2%), while adding 1.4% parameters, 39% training time and 13% peak GPU memory. The second head reaches 16.1% top-1 accuracy on the t+2 target. With the fixed 0.5/0.5 loss, the next-token head gets half the weight it has in the baseline. For Phase 2 we propose to learn the head weights with uncertainty weighting instead, and we describe the evaluation and ablations we will use.
 
 **Index Terms:** language modelling, multi-token prediction, multi-task learning, loss weighting, GPT-2.
 
@@ -86,7 +86,7 @@ Both models are evaluated with head 1 only, so they are compared on the same nex
 
 The two configurations differ only in `model_type`, the number of heads and the loss weights. Training time excludes evaluation; peak memory is `torch.cuda.max_memory_allocated()` during training.
 
-**Choice of model size and compute budget.** The project must run on a free 16 GB T4. DistilGPT2 (82M parameters) is pretrained, uses the GPT-2 tokenizer, and fine-tunes with batch 8 × 128 tokens using under 3 GB of GPU memory. Two epochs (1,168 optimizer steps, about 4.8M training tokens) took 6.4 minutes (Base) and 8.9 minutes (MTP), which leaves time for three models and three seeds in Phase 2. Both models start from the same pretrained checkpoint (`distilbert/distilgpt2` on the Hugging Face Hub); fine-tuned weights were not saved in Phase 1 (`save_model: false`); the runs can be repeated from the configs and seed. We ran the full pipeline twice on Colab; loss, perplexity and top-1 accuracy were identical in both runs, and only wall-clock time changed slightly.
+**Choice of model size and compute budget.** The project must run on a free 16 GB T4. DistilGPT2 (82M parameters) is pretrained, uses the GPT-2 tokenizer, and fine-tunes with batch 8 × 128 tokens using under 3 GB of GPU memory. Two epochs (1,168 optimizer steps, about 4.8M training tokens) took 6.4 minutes (Base) and 8.9 minutes (MTP), which leaves time for three models and three seeds in Phase 2. Both models start from the same pretrained checkpoint (`distilbert/distilgpt2` on the Hugging Face Hub); fine-tuned weights were not saved in Phase 1 (`save_model: false`); the runs can be repeated from the configs and seed. We ran the full pipeline three times on Colab; loss, perplexity and top-1 accuracy were identical in all runs, and only wall-clock time changed slightly.
 
 **Metric definitions.** Loss is the mean head-1 negative log-likelihood over all valid next-token positions of a split (127 per block); perplexity is `exp(loss)`; top-1 accuracy is the fraction of those positions where the arg-max token is correct; training time is wall-clock time of the training loop excluding evaluation; peak GPU memory is `torch.cuda.max_memory_allocated()` during training.
 
@@ -102,7 +102,7 @@ The two configurations differ only in `model_type`, the number of heads and the 
 | Base NTP | **3.647** | **38.38** | **36.02%** | **3.638** | **38.02** | **36.22%** | – | 6.4 min | 2,537 MB | 81.91M |
 | Standard MTP (k = 2) | 3.754 | 42.68 | 34.94% | 3.745 | 42.32 | 35.01% | 16.08% | 8.9 min | 2,867 MB | 83.10M |
 
-Fine-tuning reduces validation perplexity from 88.3 to 38.4. The MTP model is worse than the baseline on the next-token task: +0.107 test loss, +4.3 PPL (+11.3%) and −1.2 pp top-1. It takes 38% more training time and 13% more peak memory, while adding only 1.4% parameters. The only difference between the runs is head 2, which computes a second set of full-vocabulary logits (8 × 128 × 50,257) and its backward pass.
+Fine-tuning reduces validation perplexity from 88.3 to 38.4. The MTP model is worse than the baseline on the next-token task: +0.107 test loss, +4.3 PPL (+11.3%) and −1.2 pp top-1. It takes 39% more training time and 13% more peak memory, while adding only 1.4% parameters. The only difference between the runs is head 2, which computes a second set of full-vocabulary logits (8 × 128 × 50,257) and its backward pass.
 
 **Table II.** Validation PPL after each epoch.
 
@@ -139,7 +139,7 @@ For fixed `CE_i`, the minimum is at `exp(s_i) = 2 CE_i`, so the weight moves tow
 
 ## VII. Conclusion
 
-Under a matched protocol on a T4, two-head MTP fine-tuning of DistilGPT2 on WikiText-2 increases next-token test perplexity from 38.0 to 42.3 at a 38% training-time cost, while producing a t+2 head with 16.1% top-1 accuracy. In Phase 2 we will test whether learning the loss weights reduces this gap.
+Under a matched protocol on a T4, two-head MTP fine-tuning of DistilGPT2 on WikiText-2 increases next-token test perplexity from 38.0 to 42.3 at a 39% training-time cost, while producing a t+2 head with 16.1% top-1 accuracy. In Phase 2 we will test whether learning the loss weights reduces this gap.
 
 ## Reproducibility
 

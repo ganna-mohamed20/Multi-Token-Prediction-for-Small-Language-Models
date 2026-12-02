@@ -93,7 +93,7 @@ Evaluation uses head 1 (next token) only, for both models. Full files in `result
 ![loss curves](results/loss_curves.png)
 
 MTP is worse than the baseline on next-token prediction (+4.3 test PPL), takes
-38% more training time and 13% more memory, and has 1.4% more parameters.
+39% more training time and 13% more memory, and has 1.4% more parameters.
 These are single-seed results; Phase 2 adds seeds 43 and 44.
 
 ## Phase 2 plan
